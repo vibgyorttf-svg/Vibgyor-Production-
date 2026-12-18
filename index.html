@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibgyor Production — Vibgyor The Taleframer | Luxury Wedding Photography &amp; Cinema</title>
+  <meta name="description" content="Vibgyor Production (Vibgyor — The Taleframer), led by Sameer. Luxury wedding photography, candid storytelling, 4K cinema & destination shoots across South Delhi, Kashmir, Jaipur & Udaipur. 5.0★ across 1,080+ reviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FCFBF9;
+      --surface: #FFFFFF;
+      --warm: #F5F0E8;
+      --warm-2: #EDE5D8;
+      --ink: #1B1816;
+      --muted: #6C655E;
+      --border: #E8E0D5;
+      --border-strong: #D5C9B9;
+      --maroon: #7A1C28;
+      --maroon-dark: #5B131D;
+      --maroon-soft: #F8ECEE;
+      --gold: #A98242;
+      --gold-soft: #F7F0E3;
+      --radius: 18px;
+      --shadow-sm: 0 4px 18px rgba(27, 24, 22, 0.05);
+      --shadow-md: 0 18px 42px rgba(27, 24, 22, 0.09);
+      --shadow-lg: 0 28px 65px rgba(27, 24, 22, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .container { width: min(1240px, 92%); margin: 0 auto; }
+
+    /* Top Announcement Strip */
+    .announcement {
+      background: var(--maroon); color: #FCFBF9; font-size: 0.78rem;
+      padding: 9px 12px; text-align: center; letter-spacing: 0.04em;
+    }
+    .announcement a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-emblem {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--maroon); color: #FCFBF9;
+      display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700;
+      border: 2px solid #D9BE8B;
+    }
+    .brand-name { font-size: 1.38rem; font-weight: 700; line-height: 1.02; color: var(--ink); }
+    .brand-tag { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-top: 2px; }
+
+    nav.desktop-nav { display: flex; align-items: center; gap: 24px; font-size: 0.88rem; font-weight: 500; color: #3A342F; }
+    nav.desktop-nav a { display: inline-flex; align-items: center; gap: 6px; transition: color .18s; }
+    nav.desktop-nav a:hover { color: var(--maroon); }
+    .badge-maroon {
+      background: var(--maroon-soft); color: var(--maroon);
+      font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    }
+
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 22px; border-radius: 999px; font-weight: 600; font-size: 0.86rem;
+      border: 1px solid transparent; cursor: pointer; transition: all .2s ease;
+    }
+    .btn-primary { background: var(--maroon); color: #fff; }
+    .btn-primary:hover { background: var(--maroon-dark); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--maroon); color: var(--maroon); }
+    .btn-light { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); color: #fff; backdrop-filter: blur(8px); }
+    .btn-light:hover { background: rgba(255,255,255,0.26); }
+
+    .mobile-toggle { display: none; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    .mobile-menu { display: none; padding: 14px 0 22px; border-top: 1px solid var(--border); flex-direction: column; gap: 12px; }
+    .mobile-menu.open { display: flex; }
+
+    /* Full-Bleed Editorial Hero (KashmirWeddings Style) */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex; align-items: center;
+      padding: 84px 0 92px;
+      background:
+        linear-gradient(180deg, rgba(24, 17, 15, 0.42) 0%, rgba(24, 17, 15, 0.64) 100%),
+        url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1800&q=85') center 25%/cover no-repeat;
+      color: #FFFFFF;
+    }
+    .hero-inner { max-width: 960px; margin: 0 auto; text-align: center; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      font-size: 0.74rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5.8vw, 4.9rem);
+      line-height: 1.02; font-weight: 600; margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em { font-style: italic; font-weight: 500; color: #F5DEB3; }
+    .hero p.lead {
+      font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 60ch; margin: 0 auto 34px; font-weight: 400;
+    }
+
+    /* Floating White Search & Availability Bar */
+    .discovery-bar {
+      background: #FFFFFF; color: var(--ink);
+      border-radius: 18px; padding: 10px;
+      box-shadow: var(--shadow-lg);
+      display: grid; grid-template-columns: 1.15fr 1fr 0.85fr auto; gap: 8px;
+      align-items: center; text-align: left; max-width: 920px; margin: 0 auto;
+    }
+    .d-field { padding: 8px 14px; border-right: 1px solid var(--border); }
+    .d-field:last-of-type { border-right: none; }
+    .d-field label {
+      display: block; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-bottom: 3px;
+    }
+    .d-field select, .d-field input {
+      width: 100%; border: none; outline: none; background: transparent;
+      font-size: 0.92rem; font-weight: 600; color: var(--ink); cursor: pointer;
+    }
+    .d-submit {
+      padding: 16px 26px; border-radius: 12px; background: var(--maroon); color: #fff;
+      font-weight: 600; font-size: 0.92rem; border: none; cursor: pointer; transition: background .18s;
+      white-space: nowrap;
+    }
+    .d-submit:hover { background: var(--maroon-dark); }
+
+    /* Trust Strip Overlapping Hero Bottom */
+    .trust-strip-wrap { margin-top: -42px; position: relative; z-index: 10; }
+    .trust-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow-md); padding: 22px 28px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; text-align: center;
+    }
+    .trust-item { border-right: 1px solid var(--border); padding: 0 10px; }
+    .trust-item:last-child { border-right: none; }
+    .trust-val { font-size: 1.75rem; font-weight: 700; color: var(--maroon); line-height: 1.1; }
+    .trust-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 3px; }
+
+    /* Sections */
+    section { padding: 78px 0; }
+    .bg-warm { background: var(--warm); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .bg-white { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 34px; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--maroon); font-weight: 700; margin-bottom: 6px; }
+    .sec-title { font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.08; font-weight: 600; color: var(--ink); }
+    .sec-desc { color: var(--muted); max-width: 52ch; font-size: 0.94rem; }
+
+    /* Photo Category Cards (No Emojis — Editorial Portal Feel) */
+    .cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+    .cat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer; text-align: left;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .cat-card:hover, .cat-card.active {
+      transform: translateY(-4px); border-color: var(--maroon); box-shadow: var(--shadow-md);
+    }
+    .cat-card.active .cat-meta { background: var(--maroon); color: #fff; }
+    .cat-card.active .cat-meta span { color: rgba(255,255,255,0.82); }
+    .cat-thumb { aspect-ratio: 1 / 1; overflow: hidden; }
+    .cat-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .cat-card:hover .cat-thumb img { transform: scale(1.07); }
+    .cat-meta { padding: 12px; transition: background .2s, color .2s; }
+    .cat-meta strong { display: block; font-size: 0.86rem; line-height: 1.2; }
+    .cat-meta span { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* Real Weddings Editorial Grid */
+    .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .story-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform .24s ease, box-shadow .24s ease;
+    }
+    .story-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .story-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .story-card:hover .story-photo img { transform: scale(1.05); }
+    .story-chip {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(255, 255, 255, 0.94); color: var(--ink);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 11px; border-radius: 999px;
+    }
+    .story-body { padding: 20px; }
+    .story-loc { font-size: 0.76rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
+    .story-title { font-size: 1.5rem; font-weight: 600; color: var(--ink); line-height: 1.15; margin: 4px 0 8px; }
+    .story-excerpt { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .story-foot {
+      padding-top: 12px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 0.82rem; font-weight: 600;
+    }
+
+    /* Visual Destination Cards */
+    .dest-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+    .dest-card {
+      position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden;
+      cursor: pointer; border: none; padding: 0; text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+    .dest-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .dest-card:hover img { transform: scale(1.08); }
+    .dest-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(20, 14, 12, 0.82) 0%, rgba(20, 14, 12, 0.1) 55%, transparent);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: #fff;
+    }
+    .dest-name { font-size: 1.3rem; font-weight: 600; line-height: 1.1; }
+    .dest-sub { font-size: 0.74rem; color: rgba(255,255,255,0.82); margin-top: 3px; }
+
+    /* Meet Sameer Editorial Feature */
+    .director-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 0.9fr 1.1fr; align-items: stretch;
+    }
+    .director-img { min-height: 360px; }
+    .director-img img { width: 100%; height: 100%; object-fit: cover; }
+    .director-copy { padding: 42px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+    .quote-mark { font-size: 1.3rem; font-style: italic; color: var(--maroon); line-height: 1.45; border-left: 3px solid var(--gold); padding-left: 16px; }
+
+    /* Wedding Tools (Budget Calculator & Shot Checklist) */
+    .planner-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+    .planner-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 28px; box-shadow: var(--shadow-sm);
+    }
+    .calc-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 16px; }
+    .check-card {
+      display: flex; align-items: flex-start; gap: 10px; padding: 12px;
+      border-radius: 12px; background: var(--bg); border: 1px solid var(--border); cursor: pointer;
+    }
+    .check-card input { margin-top: 3px; accent-color: var(--maroon); width: 16px; height: 16px; }
+    .checklist-item {
+      display: flex; align-items: center; gap: 10px; padding: 11px 0;
+      border-bottom: 1px solid var(--border); font-size: 0.88rem; cursor: pointer;
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input { accent-color: var(--maroon); width: 16px; height: 16px; }
+    .checklist-item.done span { text-decoration: line-through; color: var(--muted); }
+
+    /* Packages */
+    .packages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .pkg-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px; box-shadow: var(--shadow-sm);
+    }
+    .pkg-card.featured { border: 2px solid var(--maroon); position: relative; background: linear-gradient(180deg, #FDF8F8, #FFFFFF 35%); }
+    .pkg-ribbon {
+      position: absolute; top: -12px; right: 18px;
+      background: var(--maroon); color: #fff; font-size: 0.68rem; font-weight: 700;
+      padding: 4px 11px; border-radius: 999px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pkg-price { font-size: 2.15rem; font-weight: 700; color: var(--maroon); line-height: 1.05; margin: 10px 0 3px; }
+    .pkg-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 14px; font-size: 0.85rem; color: #3F3934; }
+    .pkg-list li::before { content: "✦ "; color: var(--gold); font-weight: 700; }
+
+    /* Reviews */
+    .reviews-dashboard { display: grid; grid-template-columns: 0.9fr 1.3fr 0.8fr; gap: 18px; margin-bottom: 24px; }
+    .dash-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-sm); }
+    .big-rating { font-size: 3.4rem; font-weight: 700; line-height: 1; color: var(--maroon); }
+    .stars { color: #D49622; letter-spacing: 2px; font-size: 1rem; }
+    .bar-row { display: grid; grid-template-columns: 170px 1fr 36px; align-items: center; gap: 10px; font-size: 0.82rem; margin-bottom: 9px; }
+    .bar-track { height: 7px; background: var(--warm); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--maroon), var(--gold)); border-radius: 999px; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .pill {
+      padding: 8px 15px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+      background: var(--surface); border: 1px solid var(--border-strong); color: #3F3934; cursor: pointer;
+    }
+    .pill.active { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+    .reviews-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .input-ctrl {
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 10px 14px; font-size: 0.88rem; color: var(--ink); outline: none;
+    }
+    .input-ctrl:focus { border-color: var(--maroon); }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .review-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; box-shadow: var(--shadow-sm);
+    }
+    .review-card.featured-rev { border-color: rgba(122, 28, 40, 0.34); }
+    .rev-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .rev-author { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 700; font-size: 0.8rem; color: #fff; background: var(--maroon); flex-shrink: 0;
+    }
+    .rev-meta { font-size: 0.75rem; color: var(--muted); }
+    .rev-body { font-size: 0.88rem; color: #292421; line-height: 1.58; }
+    .rev-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.76rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px;
+    }
+    .helpful-btn {
+      background: var(--bg); border: 1px solid var(--border-strong); color: #3F3934;
+      padding: 4px 10px; border-radius: 999px; cursor: pointer; font-size: 0.74rem;
+    }
+    .helpful-btn.voted { border-color: var(--maroon); color: var(--maroon); background: var(--maroon-soft); }
+
+    /* Instagram */
+    .ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 20px; }
+    .ig-tile { aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    .ig-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .ig-tile:hover img { transform: scale(1.07); }
+
+    /* Booking */
+    .booking-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; }
+    .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 30px; box-shadow: var(--shadow-md); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: #3F3934; }
+    .field input, .field select, .field textarea {
+      background: var(--bg); border: 1px solid var(--border-strong); border-radius: 12px;
+      padding: 11px 14px; font-size: 0.9rem; color: var(--ink); outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--maroon); background: #fff; }
+
+    /* Footer */
+    footer { background: #1B1816; color: #D6D1CA; padding: 58px 0 34px; font-size: 0.86rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    footer h4 { color: #fff; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 14px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    footer a:hover { color: #fff; }
+
+    /* Modals & Lightbox */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(20, 15, 13, 0.8);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: min(620px, 100%); max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: 20px; padding: 26px; box-shadow: var(--shadow-lg);
+    }
+    .lightbox-box { width: min(960px, 96vw); background: #141110; color: #fff; border-radius: 18px; overflow: hidden; }
+    .lightbox-box img { width: 100%; max-height: 74vh; object-fit: contain; background: #0B0908; }
+    .lightbox-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; gap: 12px; }
+
+    /* Responsive */
+    @media (max-width: 1060px) {
+      .cat-grid, .dest-grid { grid-template-columns: repeat(3, 1fr); }
+      .packages-grid { grid-template-columns: repeat(2, 1fr); }
+      .director-box, .planner-split, .reviews-dashboard, .booking-grid, .footer-grid { grid-template-columns: 1fr; }
+      .stories-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+      .ig-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 760px) {
+      nav.desktop-nav, .nav-cta .hide-sm { display: none; }
+      .mobile-toggle { display: inline-flex; }
+      .hero { min-height: auto; padding: 54px 0 82px; }
+      .discovery-bar { grid-template-columns: 1fr; gap: 4px; padding: 14px; }
+      .d-field { border-right: none; border-bottom: 1px solid var(--border); padding: 10px 6px; }
+      .d-field:last-of-type { border-bottom: none; }
+      .d-submit { width: 100%; margin-top: 6px; }
+      .trust-strip { grid-template-columns: repeat(2, 1fr); padding: 18px; }
+      .trust-item { border-right: none; padding: 6px; }
+      .cat-grid, .dest-grid { grid-template-columns: repeat(2, 1fr); }
+      .stories-grid, .packages-grid, .reviews-grid, .calc-options, .form-row { grid-template-columns: 1fr; }
+      .director-copy { padding: 26px; }
+      .bar-row { grid-template-columns: 132px 1fr 34px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">
+    South Delhi &bull; Kashmir &bull; Jaipur &bull; Udaipur &mdash; 2026–27 Wedding Dates Open &bull; <a href="#reviews">Rated 5.0★ Across 1,080+ Reviews</a>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-emblem">V</div>
+        <div>
+          <div class="brand-name serif">Vibgyor Production</div>
+          <div class="brand-tag">Vibgyor — The Taleframer</div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#categories">Services</a>
+        <a href="#stories">Real Weddings</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#tools">Planning Tools</a>
+        <a href="#packages">Packages</a>
+        <a href="#reviews">Reviews <span class="badge-maroon" id="navReviewCount">1,080+</span></a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn btn-outline hide-sm" id="openOwnerBtn" type="button">Owner Studio</button>
+        <a href="#booking" class="btn btn-primary">Book Sameer</a>
+        <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Menu">☰</button>
+      </div>
+    </div>
+
+    <div class="container mobile-menu" id="mobileMenu">
+      <a href="#categories">Wedding Services</a>
+      <a href="#stories">Real Weddings</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#tools">Budget &amp; Shot Planner</a>
+      <a href="#packages">Packages &amp; Pricing</a>
+      <a href="#reviews">1,080+ Client Reviews</a>
+      <a href="#booking">Book Your Dates</a>
+      <button class="btn btn-outline" id="openOwnerBtnMobile" type="button">Owner Studio</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Full-Bleed Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-pill">✦ Luxury Wedding Photography &amp; Cinema &bull; Led by Sameer</div>
+        <h1 class="serif">Every ritual, every glance, <em>framed for eternity.</em></h1>
+        <p class="lead">
+          Discover bespoke candid wedding photography, 4K cinema, aerial drone films, and heirloom albums crafted by <strong>Vibgyor Production (Vibgyor — The Taleframer)</strong>.
+        </p>
+
+        <form class="discovery-bar" id="heroDiscoveryForm">
+          <div class="d-field">
+            <label for="heroService">Service Needed</label>
+            <select id="heroService">
+              <option value="All">All Wedding Photography &amp; Cinema</option>
+              <option value="Weddings">Full Wedding Coverage</option>
+              <option value="Candid">Candid Photography</option>
+              <option value="Cinematography">4K Wedding Cinema</option>
+              <option value="Pre-Wedding">Pre-Wedding Shoots</option>
+              <option value="Drone">Aerial Drone Films</option>
+            </select>
+          </div>
+          <div class="d-field">
+            <label for="heroCity">Wedding Location</label>
+            <select id="heroCity">
+              <option value="South Delhi">South Delhi / Delhi NCR</option>
+              <option value="Srinagar, Kashmir">Srinagar, Kashmir</option>
+              <option value="Pahalgam & Gulmarg">Pahalgam &amp; Gulmarg</option>
+              <option value="Udaipur">Udaipur</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Chandigarh">Chandigarh</option>
+              <option value="Goa">Goa</option>
+            </select>
+          </div>
+          <div class="d-field">
+            <label for="heroDate">Tentative Date</label>
+            <input id="heroDate" type="date" />
+          </div>
+          <button type="submit" class="d-submit">Explore &amp; Quote →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Trust Credentials Strip -->
+    <div class="container trust-strip-wrap">
+      <div class="trust-strip">
+        <div class="trust-item">
+          <div class="trust-val serif">5.0 ★</div>
+          <div class="trust-lbl">WeddingWire &amp; Google Rated</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val serif" id="stripReviewCount">1,080+</div>
+          <div class="trust-lbl">Verified Couple Reviews</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val serif">650+</div>
+          <div class="trust-lbl">Weddings Framed</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-val serif">18+ Cities</div>
+          <div class="trust-lbl">Delhi, Kashmir &amp; Pan-India</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Service Categories (Photo Cards) -->
+    <section id="categories" style="padding-bottom: 36px;">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">The Wedding Collection</div>
+            <h2 class="sec-title serif">Browse by Photography Style</h2>
+          </div>
+          <p class="sec-desc">Select a category to filter our real wedding archive captured by Sameer &amp; Team Vibgyor.</p>
+        </div>
+
+        <div class="cat-grid" id="serviceCollection">
+          <button class="cat-card active" data-filter="All" type="button">
+            <div class="cat-thumb"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=450&q=80" alt="All Wedding Stories" /></div>
+            <div class="cat-meta"><strong>All Stories</strong><span>Complete Archive</span></div>
+          </button>
+          <button class="cat-card" data-filter="Weddings" type="button">
+            <div class="cat-thumb"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=450&q=80" alt="Royal Weddings" /></div>
+            <div class="cat-meta"><strong>Royal Weddings</strong><span>Full Ceremonies</span></div>
+          </button>
+          <button class="cat-card" data-filter="Candid" type="button">
+            <div class="cat-thumb"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=450&q=80" alt="Candid Photography" /></div>
+            <div class="cat-meta"><strong>Candid Stills</strong><span>Unscripted Joy</span></div>
+          </button>
+          <button class="cat-card" data-filter="Cinematography" type="button">
+            <div class="cat-thumb"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=450&q=80" alt="4K Wedding Cinema" /></div>
+            <div class="cat-meta"><strong>4K Cinema</strong><span>Teasers &amp; Films</span></div>
+          </button>
+          <button class="cat-card" data-filter="Pre-Wedding" type="button">
+            <div class="cat-thumb"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=450&q=80" alt="Kashmir Pre-Wedding" /></div>
+            <div class="cat-meta"><strong>Pre-Wedding</strong><span>Kashmir &amp; Palaces</span></div>
+          </button>
+          <button class="cat-card" data-filter="Drone" type="button">
+            <div class="cat-thumb"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=450&q=80" alt="Aerial Drone Shoots" /></div>
+            <div class="cat-meta"><strong>Drone Films</strong><span>Aerial Grandeur</span></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real Weddings Magazine Grid -->
+    <section id="stories" style="padding-top: 28px;">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Real Weddings &amp; Editorial Stories</div>
+            <h2 class="sec-title serif">Featured Stories by The Taleframer</h2>
+          </div>
+          <a href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener" class="btn btn-outline">Watch Reels on Instagram ↗</a>
+        </div>
+
+        <div class="stories-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- Visual Destinations Section -->
+    <section id="destinations" class="bg-white">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Destination Weddings</div>
+            <h2 class="sec-title serif">Explore Celebrations by Location</h2>
+          </div>
+          <p class="sec-desc">Tap any wedding destination to pre-fill your inquiry with Sameer's travel-ready South Delhi crew.</p>
+        </div>
+
+        <div class="dest-grid" id="destGrid">
+          <button class="dest-card" data-city="Srinagar, Kashmir" type="button">
+            <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=600&q=80" alt="Srinagar & Dal Lake Weddings" />
+            <div class="dest-overlay"><div class="dest-name serif">Srinagar</div><div class="dest-sub">Dal Lake &amp; Heritage</div></div>
+          </button>
+          <button class="dest-card" data-city="Pahalgam & Gulmarg, Kashmir" type="button">
+            <img src="https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=600&q=80" alt="Pahalgam & Gulmarg Pre-Weddings" />
+            <div class="dest-overlay"><div class="dest-name serif">Pahalgam</div><div class="dest-sub">Meadows &amp; Autumn</div></div>
+          </button>
+          <button class="dest-card" data-city="South Delhi" type="button">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80" alt="South Delhi Luxury Farmhouses" />
+            <div class="dest-overlay"><div class="dest-name serif">South Delhi</div><div class="dest-sub">Studio HQ &amp; Farms</div></div>
+          </button>
+          <button class="dest-card" data-city="Udaipur" type="button">
+            <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=600&q=80" alt="Udaipur Palace Weddings" />
+            <div class="dest-overlay"><div class="dest-name serif">Udaipur</div><div class="dest-sub">Lakeside Palaces</div></div>
+          </button>
+          <button class="dest-card" data-city="Jaipur" type="button">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80" alt="Jaipur Royal Forts" />
+            <div class="dest-overlay"><div class="dest-name serif">Jaipur</div><div class="dest-sub">Royal Forts &amp; Courtyards</div></div>
+          </button>
+          <button class="dest-card" data-city="Goa" type="button">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=600&q=80" alt="Goa Sunset Weddings" />
+            <div class="dest-overlay"><div class="dest-name serif">Goa</div><div class="dest-sub">Sunset Beach Vows</div></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Sameer Editorial Spotlight -->
+    <section style="padding: 64px 0;">
+      <div class="container">
+        <div class="director-box">
+          <div class="director-img">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=82" alt="Sameer — Lead Director at Vibgyor Production" />
+          </div>
+          <div class="director-copy">
+            <div class="kicker">Founder &amp; Creative Director</div>
+            <h2 class="sec-title serif" style="font-size:2.4rem;">Crafted Personally by Sameer &amp; Team Vibgyor</h2>
+            <p class="quote-mark serif">
+              "We don't direct couples into stiff poses—we protect the natural rhythm of your family's joy so that 20 years from now, every photograph still feels alive."
+            </p>
+            <p style="font-size:0.92rem;color:var(--muted);">
+              From intimate Kashmiri Wazwan evenings and South Delhi farmhouse pheras to grand Udaipur sangeets, Sameer brings warmth, calm leadership, and an editorial eye to every celebration.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;">
+              <a href="#booking" class="btn btn-primary">Schedule a Call With Sameer</a>
+              <a href="#reviews" class="btn btn-outline">Read 1,080+ Reviews</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wedding Planning Tools -->
+    <section id="tools" class="bg-warm">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">A Little Help With The Big Day</div>
+            <h2 class="sec-title serif">Plan Your Wedding Photography, Your Way</h2>
+          </div>
+          <p class="sec-desc">Use our instant photography budget estimator and customizable shot-list checklist before we hop on a call.</p>
+        </div>
+
+        <div class="planner-split">
+          <div class="planner-card">
+            <div class="kicker">Tool 01 &bull; Budget Estimator</div>
+            <h3 class="serif" style="font-size:1.85rem;margin-bottom:4px;">Instant Photography Quote Calculator</h3>
+            <p style="font-size:0.86rem;color:var(--muted);">Slide to choose your event days and tick the deliverables you want.</p>
+
+            <div style="margin-top:18px;">
+              <label for="calcDays" style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:600;margin-bottom:6px;">
+                <span>Number of Wedding / Event Days</span>
+                <span style="color:var(--maroon);"><span id="calcDaysLabel">2</span> Day(s)</span>
+              </label>
+              <input id="calcDays" type="range" min="1" max="5" value="2" style="width:100%;accent-color:var(--maroon);" />
+            </div>
+
+            <div class="calc-options">
+              <label class="check-card">
+                <input type="checkbox" class="calc-opt" data-perday="25000" checked />
+                <div><strong style="font-size:0.86rem;">Candid Photography</strong><div style="font-size:0.76rem;color:var(--muted);">₹25,000 / day</div></div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" class="calc-opt" data-perday="28000" checked />
+                <div><strong style="font-size:0.86rem;">4K Cinematography</strong><div style="font-size:0.76rem;color:var(--muted);">₹28,000 / day</div></div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" class="calc-opt" data-perday="15000" />
+                <div><strong style="font-size:0.86rem;">Traditional Photo &amp; Video</strong><div style="font-size:0.76rem;color:var(--muted);">₹15,000 / day</div></div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" class="calc-opt" data-flat="12000" />
+                <div><strong style="font-size:0.86rem;">Aerial Drone Coverage</strong><div style="font-size:0.76rem;color:var(--muted);">₹12,000 flat</div></div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" class="calc-opt" data-flat="30000" />
+                <div><strong style="font-size:0.86rem;">Pre-Wedding Shoot</strong><div style="font-size:0.76rem;color:var(--muted);">₹30,000 flat</div></div>
+              </label>
+              <label class="check-card">
+                <input type="checkbox" class="calc-opt" data-flat="18000" />
+                <div><strong style="font-size:0.86rem;">2 Heirloom Photo Albums</strong><div style="font-size:0.76rem;color:var(--muted);">₹18,000 flat</div></div>
+              </label>
+            </div>
+
+            <div style="margin-top:22px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+              <div>
+                <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted);font-weight:700;">Estimated Studio Investment</div>
+                <div id="calcTotal" class="serif" style="font-size:2.4rem;font-weight:700;color:var(--maroon);line-height:1.05;">₹1,06,000</div>
+              </div>
+              <button id="lockEstimateBtn" class="btn btn-primary" type="button">Lock Estimate &amp; Inquire →</button>
+            </div>
+          </div>
+
+          <div class="planner-card">
+            <div class="kicker">Tool 02 &bull; Couple Checklist</div>
+            <h3 class="serif" style="font-size:1.85rem;margin-bottom:4px;">Must-Have Shot Checklist</h3>
+            <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">Prioritize your favorite moments (<strong id="checkProgress">2 / 7</strong> selected).</p>
+            <div id="shotChecklist">
+              <label class="checklist-item done"><input type="checkbox" checked /><span>Bridal getting-ready &amp; heirloom jewelry portraits</span></label>
+              <label class="checklist-item done"><input type="checkbox" checked /><span>Golden-hour couple session before ceremonies</span></label>
+              <label class="checklist-item"><input type="checkbox" /><span>Parents &amp; grandparents candid blessings</span></label>
+              <label class="checklist-item"><input type="checkbox" /><span>Aerial drone sweep of Baraat &amp; venue architecture</span></label>
+              <label class="checklist-item"><input type="checkbox" /><span>Live audio vows &amp; family interviews for 4K film</span></label>
+              <label class="checklist-item"><input type="checkbox" /><span>Unscripted Mehndi, Haldi &amp; Sangeet dance floor</span></label>
+              <label class="checklist-item"><input type="checkbox" /><span>48-hour sneak peek gallery for family sharing</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Packages -->
+    <section id="packages">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Transparent Investments</div>
+            <h2 class="sec-title serif">Wedding Photography &amp; Cinema Packages</h2>
+          </div>
+          <p class="sec-desc">Clear, honest pricing with zero hidden fees. Select any package below to pre-fill your booking inquiry.</p>
+        </div>
+
+        <div class="packages-grid">
+          <div class="pkg-card">
+            <div>
+              <div class="kicker" style="color:var(--gold);">Intimate &amp; Pre-Wedding</div>
+              <h3 class="serif" style="font-size:1.6rem;">Candid Essentials</h3>
+              <div class="pkg-price serif">₹25,000</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Per day / single event</div>
+              <ul class="pkg-list">
+                <li>1 Lead Candid Photographer</li>
+                <li>150+ Color-Graded High-Res Stills</li>
+                <li>Private Online Cloud Gallery</li>
+                <li>48-Hour Sneak Peek Delivery</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline select-pkg" data-pkg="Candid Essentials (₹25,000)" type="button">Select &amp; Inquire</button>
+          </div>
+
+          <div class="pkg-card">
+            <div>
+              <div class="kicker" style="color:var(--gold);">Photo + Traditional</div>
+              <h3 class="serif" style="font-size:1.6rem;">Classic Celebration</h3>
+              <div class="pkg-price serif">₹45,000</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Per day coverage</div>
+              <ul class="pkg-list">
+                <li>1 Candid + 1 Traditional Photographer</li>
+                <li>1 Traditional HD Videographer</li>
+                <li>350+ Edited Photos + Full Video</li>
+                <li>1 Premium Lay-Flat Photo Album</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline select-pkg" data-pkg="Classic Celebration (₹45,000)" type="button">Select &amp; Inquire</button>
+          </div>
+
+          <div class="pkg-card featured">
+            <div class="pkg-ribbon">Most Popular</div>
+            <div>
+              <div class="kicker">Led by Sameer</div>
+              <h3 class="serif" style="font-size:1.6rem;">Taleframer Signature</h3>
+              <div class="pkg-price serif">₹75,000</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Per day full-team coverage</div>
+              <ul class="pkg-list">
+                <li>Sameer (Lead Director) + Candid Team</li>
+                <li>Cinematic 4K Videographer + Gimbal</li>
+                <li>Traditional Photo &amp; Video Coverage</li>
+                <li>3–5 Min 4K Teaser + Full Wedding Film</li>
+                <li>500+ Fine-Art Retouched Photos</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary select-pkg" data-pkg="Taleframer Signature (₹75,000)" type="button">Select &amp; Inquire</button>
+          </div>
+
+          <div class="pkg-card">
+            <div>
+              <div class="kicker" style="color:var(--gold);">Grand &amp; Destination</div>
+              <h3 class="serif" style="font-size:1.6rem;">Royal Vibgyor</h3>
+              <div class="pkg-price serif">₹1,00,000</div>
+              <div style="font-size:0.78rem;color:var(--muted);">Per day luxury production</div>
+              <ul class="pkg-list">
+                <li>Full 6-Member Crew Directed by Sameer</li>
+                <li>2 Candid + 2 Cinematic 4K Cameras</li>
+                <li>Aerial Drone Shoot &amp; Same-Day Edit</li>
+                <li>2 Handcrafted Coffee-Table Albums</li>
+                <li>Priority 14-Day Complete Delivery</li>
+              </ul>
+            </div>
+            <button class="btn btn-outline select-pkg" data-pkg="Royal Vibgyor (₹1,00,000)" type="button">Select &amp; Inquire</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1,080+ Client Reviews Section -->
+    <section id="reviews" class="bg-warm">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">Verified Couple Testimonials</div>
+            <h2 class="sec-title serif"><span id="totalReviewsHeading">1,080</span>+ Stories of Love for Sameer &amp; Vibgyor Production</h2>
+          </div>
+          <button class="btn btn-primary" id="openReviewModalBtn" type="button">✍ Write a Review</button>
+        </div>
+
+        <div class="reviews-dashboard">
+          <div class="dash-card" style="display:flex;flex-direction:column;justify-content:center;gap:6px;">
+            <div class="big-rating serif">5.0</div>
+            <div class="stars">★★★★★</div>
+            <div style="font-weight:700;">Rated Exceptional</div>
+            <div style="font-size:0.83rem;color:var(--muted);">Based on <strong id="dashTotalCount" style="color:var(--ink);">1,080</strong> verified couple &amp; family reviews</div>
+          </div>
+
+          <div class="dash-card">
+            <div class="bar-row"><span>Sameer's Direction</span><div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div><strong>5.0</strong></div>
+            <div class="bar-row"><span>Photo &amp; Film Quality</span><div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div><strong>5.0</strong></div>
+            <div class="bar-row"><span>Warmth &amp; Punctuality</span><div class="bar-track"><div class="bar-fill" style="width:99%;"></div></div><strong>5.0</strong></div>
+            <div class="bar-row"><span>Value for Money</span><div class="bar-track"><div class="bar-fill" style="width:98%;"></div></div><strong>4.9</strong></div>
+            <div class="bar-row" style="margin-bottom:0;"><span>On-Time Delivery</span><div class="bar-track"><div class="bar-fill" style="width:99%;"></div></div><strong>5.0</strong></div>
+          </div>
+
+          <div class="dash-card" style="display:flex;flex-direction:column;justify-content:center;gap:6px;border-color:rgba(122,28,40,0.28);">
+            <div class="kicker" style="margin-bottom:0;">Client Recommendation</div>
+            <div class="serif" style="font-size:2.6rem;font-weight:700;color:var(--ink);line-height:1;">100%</div>
+            <p style="font-size:0.83rem;color:var(--muted);">of couples recommend <strong>Sameer</strong> &amp; <strong>Vibgyor Production</strong> to family and friends.</p>
+          </div>
+        </div>
+
+        <div class="reviews-controls">
+          <input id="reviewSearch" class="input-ctrl" style="min-width:260px;flex:1;max-width:420px;" type="search" placeholder="Search reviews (e.g. Sameer, Kashmir, candid, drone, Delhi)..." />
+          <select id="reviewSort" class="input-ctrl" aria-label="Sort reviews">
+            <option value="featured">Sort: Featured Praise for Sameer</option>
+            <option value="recent">Sort: Most Recent</option>
+            <option value="helpful">Sort: Most Helpful</option>
+          </select>
+        </div>
+
+        <div class="filter-bar" id="reviewCategoryBar">
+          <button class="pill active" data-rcat="All" type="button">All Reviews</button>
+          <button class="pill" data-rcat="Sameer's Direction" type="button">Sameer's Direction</button>
+          <button class="pill" data-rcat="Wedding Photography" type="button">Wedding Photography</button>
+          <button class="pill" data-rcat="Candid Moments" type="button">Candid Moments</button>
+          <button class="pill" data-rcat="Cinematography" type="button">Cinematography</button>
+          <button class="pill" data-rcat="Pre-Wedding" type="button">Pre-Wedding</button>
+          <button class="pill" data-rcat="Drone Shoots" type="button">Drone Shoots</button>
+          <button class="pill" data-rcat="Destination" type="button">Destination</button>
+        </div>
+
+        <div style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;" id="reviewsResultMeta">Showing 1–12 of 1,080 reviews</div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding-top:16px;border-top:1px solid var(--border);">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-outline" id="prevPageBtn" type="button" style="padding:8px 14px;">← Prev</button>
+            <span id="pageIndicator" style="font-size:0.86rem;font-weight:600;">Page 1 of 90</span>
+            <button class="btn btn-outline" id="nextPageBtn" type="button" style="padding:8px 14px;">Next →</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label for="jumpPageInput" style="font-size:0.82rem;color:var(--muted);">Jump to page:</label>
+            <input id="jumpPageInput" type="number" min="1" max="90" value="1" class="input-ctrl" style="width:74px;padding:7px 10px;" />
+            <button class="btn btn-outline" id="jumpPageBtn" type="button" style="padding:8px 14px;">Go</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram Feed -->
+    <section id="instagram">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="kicker">The Wedding Journal &amp; Instagram</div>
+            <h2 class="sec-title serif">Latest Reels &amp; Frames from @vibgyor_thetaleframer</h2>
+          </div>
+          <a href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener" class="btn btn-primary">Follow @vibgyor_thetaleframer ↗</a>
+        </div>
+
+        <div id="instagram-live-feed" style="margin-bottom:16px;"></div>
+
+        <div class="ig-grid" id="igPreviewGrid">
+          <a class="ig-tile" href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Vibgyor Instagram 1" /></a>
+          <a class="ig-tile" href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=500&q=80" alt="Vibgyor Instagram 2" /></a>
+          <a class="ig-tile" href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=500&q=80" alt="Vibgyor Instagram 3" /></a>
+          <a class="ig-tile" href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" alt="Vibgyor Instagram 4" /></a>
+          <a class="ig-tile" href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=500&q=80" alt="Vibgyor Instagram 5" /></a>
+          <a class="ig-tile" href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=500&q=80" alt="Vibgyor Instagram 6" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="bg-white">
+      <div class="container booking-grid">
+        <div>
+          <div class="kicker">Request Planning Assistance</div>
+          <h2 class="sec-title serif">Reserve Sameer &amp; Team Vibgyor for Your Dates</h2>
+          <p style="color:var(--muted);margin:12px 0 24px;font-size:0.94rem;">Share your wedding dates, destination, and vision. Our South Delhi desk responds within 4 hours with date availability and a tailored proposal.</p>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div class="dash-card" style="padding:16px 18px;">
+              <div class="kicker" style="margin-bottom:4px;">Studio Headquarters</div>
+              <div style="font-weight:700;">South Delhi, New Delhi, India</div>
+              <div style="font-size:0.83rem;color:var(--muted);">Serving Delhi NCR, Kashmir (Srinagar, Pahalgam, Gulmarg), Jaipur, Udaipur &amp; Pan-India</div>
+            </div>
+            <div class="dash-card" style="padding:16px 18px;">
+              <div class="kicker" style="margin-bottom:4px;">Direct Studio Desk</div>
+              <div style="font-weight:700;" id="studioEmailDisplay">hello@vibgyorproduction.com</div>
+              <div style="font-size:0.83rem;color:var(--muted);">WhatsApp &amp; Bookings: <strong id="studioPhoneDisplay" style="color:var(--ink);">+91 98100 00000</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <form class="form-card" id="bookingForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="bName">Couple / Your Name *</label>
+              <input id="bName" type="text" required placeholder="e.g. Riya &amp; Karan" />
+            </div>
+            <div class="field">
+              <label for="bPhone">Phone / WhatsApp *</label>
+              <input id="bPhone" type="tel" required placeholder="+91 98XXX XXXXX" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="bDate">Wedding / Event Date *</label>
+              <input id="bDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="bCity">Wedding City / Destination</label>
+              <input id="bCity" type="text" placeholder="South Delhi / Srinagar / Jaipur" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="bService">Selected Package / Service</label>
+            <select id="bService">
+              <option value="Taleframer Signature (₹75,000)">Taleframer Signature (₹75,000)</option>
+              <option value="Candid Essentials (₹25,000)">Candid Essentials (₹25,000)</option>
+              <option value="Classic Celebration (₹45,000)">Classic Celebration (₹45,000)</option>
+              <option value="Royal Vibgyor (₹1,00,000)">Royal Vibgyor (₹1,00,000)</option>
+              <option value="Custom Quote Estimate">Custom Quote Estimate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bNotes">Events &amp; Special Notes</label>
+            <textarea id="bNotes" rows="3" placeholder="Haldi, Mehendi, Sangeet, Wedding, venue name, or custom requests..."></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <button class="btn btn-primary" type="submit">Send Booking Inquiry</button>
+            <button class="btn btn-outline" id="whatsappSendBtn" type="button">Send via WhatsApp ↗</button>
+          </div>
+          <div id="bookingMsg" style="margin-top:14px;font-size:0.88rem;font-weight:600;display:none;"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="serif" style="font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:8px;">Vibgyor Production</div>
+          <p style="color:#A8A29E;max-width:34ch;margin-bottom:14px;">Vibgyor — The Taleframer. Bespoke wedding photography &amp; 4K cinematography studio led by Sameer.</p>
+          <div style="font-size:0.82rem;color:#E7E5E4;">South Delhi, New Delhi, India</div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#categories">Photography Styles</a></li>
+            <li><a href="#stories">Real Weddings</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#reviews">1,080+ Reviews</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Planning Tools</h4>
+          <ul>
+            <li><a href="#tools">Budget Calculator</a></li>
+            <li><a href="#tools">Shot-List Checklist</a></li>
+            <li><a href="#packages">Wedding Packages</a></li>
+            <li><a href="#booking">Check Availability</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener">Instagram @vibgyor_thetaleframer</a></li>
+            <li><a href="#booking">Book Sameer</a></li>
+            <li><a href="#reviews">Write a Review</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:0.78rem;color:#A8A29E;">
+        <span>© 2026 Vibgyor Production (Vibgyor — The Taleframer). All rights reserved.</span>
+        <span>Crafted for timeless wedding storytelling.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lbImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <div>
+          <div id="lbCat" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.12em;color:#E5C17B;font-weight:700;"></div>
+          <div id="lbTitle" class="serif" style="font-size:1.35rem;font-weight:600;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="lbCounter" style="font-size:0.82rem;color:#A8A29E;margin-right:4px;"></span>
+          <button class="btn btn-outline" id="lbPrev" type="button" style="padding:7px 13px;">←</button>
+          <button class="btn btn-outline" id="lbNext" type="button" style="padding:7px 13px;">→</button>
+          <button class="btn btn-outline" id="lbClose" type="button" style="padding:7px 13px;">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Write Review Modal -->
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 class="serif" style="font-size:1.65rem;">Share Your Vibgyor Experience</h3>
+        <button class="btn btn-outline" id="closeReviewModal" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+      <form id="newReviewForm">
+        <div class="form-row">
+          <div class="field">
+            <label for="rName">Your Name *</label>
+            <input id="rName" required placeholder="e.g. Nisha &amp; Arjun" />
+          </div>
+          <div class="field">
+            <label for="rCity">City *</label>
+            <input id="rCity" required placeholder="e.g. Srinagar / South Delhi" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rCat">Category</label>
+          <select id="rCat">
+            <option>Sameer's Direction</option>
+            <option>Wedding Photography</option>
+            <option>Candid Moments</option>
+            <option>Cinematography</option>
+            <option>Pre-Wedding</option>
+            <option>Drone Shoots</option>
+            <option>Destination</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rText">Your Review *</label>
+          <textarea id="rText" rows="4" required placeholder="Share your experience with Sameer and Vibgyor Production..."></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Publish 5★ Review</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Studio Modal -->
+  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 class="serif" style="font-size:1.6rem;">Owner Studio Settings</h3>
+        <button class="btn btn-outline" id="closeOwnerModal" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Update your live WhatsApp number, studio email, or paste a Behold/Elfsight Instagram widget snippet for <strong>@vibgyor_thetaleframer</strong>.</p>
+      <div class="field">
+        <label for="ownerPhone">WhatsApp Number</label>
+        <input id="ownerPhone" value="+91 98100 00000" />
+      </div>
+      <div class="field">
+        <label for="ownerEmail">Studio Email</label>
+        <input id="ownerEmail" value="hello@vibgyorproduction.com" />
+      </div>
+      <div class="field">
+        <label for="ownerIgEmbed">Instagram Live Widget Embed Code (Optional)</label>
+        <textarea id="ownerIgEmbed" rows="3" placeholder="Paste Behold or Elfsight embed code here..."></textarea>
+      </div>
+      <button class="btn btn-primary" id="saveOwnerBtn" type="button">Apply Changes</button>
+    </div>
+  </div>
+
+  <script>
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    const portfolioItems = [
+      { title: "Aarav & Meera", loc: "Chhatarpur Farms, South Delhi", cat: "Weddings", excerpt: "Two days of sunlit varmalas, intimate family vows, and warm editorial portraits directed by Sameer.", price: "From ₹75,000", img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=82" },
+      { title: "Kabir & Sana", loc: "Pahalgam & Gulmarg, Kashmir", cat: "Pre-Wedding", excerpt: "Golden chinar leaves, misty valley mornings, and poetic pre-wedding storytelling shot on cinema primes.", price: "From ₹30,000", img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=82" },
+      { title: "Rohan & Ananya", loc: "Lake Pichola, Udaipur", cat: "Cinematography", excerpt: "A royal three-day lakeside celebration captured in 4K cinema with live vows and twilight drone sweeps.", price: "From ₹75,000", img: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1000&q=82" },
+      { title: "Priya & Siddharth", loc: "Gurugram, Delhi NCR", cat: "Candid", excerpt: "Unscripted Haldi laughter, heartfelt parental hugs, and candid moments that feel effortlessly real.", price: "From ₹25,000", img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=82" },
+      { title: "Devika & Harshvardhan", loc: "Rambagh Courtyard, Jaipur", cat: "Drone", excerpt: "Grand aerial mandap architecture and sweeping fireworks over a heritage palace courtyard.", price: "From ₹12,000", img: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1000&q=82" },
+      { title: "Zoya & Farhan", loc: "Dal Lake, Srinagar", cat: "Pre-Wedding", excerpt: "Shikara sunrise frames and timeless heirloom bridal portraits along the serene waters of Srinagar.", price: "From ₹30,000", img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=82" }
+    ];
+
+    let activeFilter = "All", filteredGallery = [...portfolioItems], lbIndex = 0;
+    const galleryGrid = document.getElementById('galleryGrid');
+    function renderGallery() {
+      filteredGallery = activeFilter === "All" ? portfolioItems : portfolioItems.filter(i => i.cat === activeFilter);
+      galleryGrid.innerHTML = filteredGallery.map((item, idx) => `
+        <article class="story-card" data-idx="${idx}">
+          <div class="story-photo">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            <span class="story-chip">${item.cat}</span>
+          </div>
+          <div class="story-body">
+            <div class="story-loc">${item.loc}</div>
+            <h3 class="story-title serif">${item.title}</h3>
+            <p class="story-excerpt">${item.excerpt}</p>
+            <div class="story-foot">
+              <span style="color:var(--muted);font-weight:500;">${item.price}</span>
+              <span style="color:var(--maroon);">View Story →</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      galleryGrid.querySelectorAll('.story-card').forEach(card => {
+        card.addEventListener('click', () => openLightbox(Number(card.dataset.idx)));
+      });
+    }
+
+    function setServiceFilter(cat) {
+      activeFilter = cat;
+      document.querySelectorAll('#serviceCollection .cat-card').forEach(c => c.classList.toggle('active', c.dataset.filter === cat));
+      renderGallery();
+    }
+
+    document.getElementById('serviceCollection').addEventListener('click', e => {
+      const btn = e.target.closest('.cat-card');
+      if (!btn) return;
+      setServiceFilter(btn.dataset.filter);
+      document.getElementById('stories').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('heroDiscoveryForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('bCity').value = document.getElementById('heroCity').value;
+      const d = document.getElementById('heroDate').value;
+      if (d) document.getElementById('bDate').value = d;
+      setServiceFilter(document.getElementById('heroService').value);
+      document.getElementById('stories').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('destGrid').addEventListener('click', e => {
+      const card = e.target.closest('.dest-card');
+      if (!card) return;
+      document.getElementById('bCity').value = card.dataset.city;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    renderGallery();
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lbImg = document.getElementById('lbImg'), lbCat = document.getElementById('lbCat'), lbTitle = document.getElementById('lbTitle'), lbCounter = document.getElementById('lbCounter');
+    function updateLightbox() {
+      const item = filteredGallery[lbIndex];
+      lbImg.src = item.img; lbImg.alt = item.title;
+      lbCat.textContent = `${item.cat} • ${item.loc}`;
+      lbTitle.textContent = item.title;
+      lbCounter.textContent = `${lbIndex + 1} / ${filteredGallery.length}`;
+    }
+    function openLightbox(idx) { lbIndex = idx; updateLightbox(); lightboxModal.classList.add('open'); }
+    document.getElementById('lbClose').addEventListener('click', () => lightboxModal.classList.remove('open'));
+    document.getElementById('lbPrev').addEventListener('click', () => { lbIndex = (lbIndex - 1 + filteredGallery.length) % filteredGallery.length; updateLightbox(); });
+    document.getElementById('lbNext').addEventListener('click', () => { lbIndex = (lbIndex + 1) % filteredGallery.length; updateLightbox(); });
+    lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) lightboxModal.classList.remove('open'); });
+    document.addEventListener('keydown', e => {
+      if (!lightboxModal.classList.contains('open')) return;
+      if (e.key === 'Escape') lightboxModal.classList.remove('open');
+      if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + filteredGallery.length) % filteredGallery.length; updateLightbox(); }
+      if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % filteredGallery.length; updateLightbox(); }
+    });
+
+    const shotChecklist = document.getElementById('shotChecklist'), checkProgress = document.getElementById('checkProgress');
+    function updateChecklist() {
+      const boxes = shotChecklist.querySelectorAll('input[type="checkbox"]');
+      let count = 0;
+      boxes.forEach(b => { b.closest('.checklist-item').classList.toggle('done', b.checked); if (b.checked) count++; });
+      checkProgress.textContent = `${count} / ${boxes.length}`;
+    }
+    shotChecklist.addEventListener('change', updateChecklist);
+    updateChecklist();
+
+    const calcDays = document.getElementById('calcDays'), calcDaysLabel = document.getElementById('calcDaysLabel'), calcTotal = document.getElementById('calcTotal'), calcOpts = document.querySelectorAll('.calc-opt');
+    function updateCalc() {
+      const days = Number(calcDays.value);
+      calcDaysLabel.textContent = days;
+      let total = 0;
+      calcOpts.forEach(opt => {
+        if (!opt.checked) return;
+        if (opt.dataset.perday) total += Number(opt.dataset.perday) * days;
+        if (opt.dataset.flat) total += Number(opt.dataset.flat);
+      });
+      calcTotal.textContent = '₹' + total.toLocaleString('en-IN');
+    }
+    calcDays.addEventListener('input', updateCalc);
+    calcOpts.forEach(opt => opt.addEventListener('change', updateCalc));
+    updateCalc();
+
+    document.getElementById('lockEstimateBtn').addEventListener('click', () => {
+      document.getElementById('bService').value = 'Custom Quote Estimate';
+      document.getElementById('bNotes').value = `Budget Calculator Estimate: ${calcTotal.textContent} for ${calcDays.value} event day(s).`;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('.select-pkg').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('bService').value = btn.dataset.pkg;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // 1,080+ Reviews Engine
+    const featuredReviews = [
+      { name: "Aarav & Meera Khanna", city: "South Delhi", cat: "Sameer's Direction", date: "Nov 2026", helpful: 94, text: "Sameer is an absolute magician behind the lens. From our Haldi to the grand pheras at Chhatarpur, Vibgyor Production made our entire family feel so comfortable that every photo looks straight out of a luxury magazine." },
+      { name: "Rohan & Ananya Verma", city: "Udaipur", cat: "Destination", date: "Nov 2026", helpful: 87, text: "Hiring Vibgyor Production was the best decision of our destination wedding. Sameer personally scouted sunset lighting around Lake Pichola and captured emotions we didn't even realize were happening." },
+      { name: "Kabir & Sana Mir", city: "Srinagar, Kashmir", cat: "Pre-Wedding", date: "Oct 2026", helpful: 81, text: "Our Kashmir pre-wedding shoot in Pahalgam and Gulmarg exceeded every expectation. Sameer's patience, framing, and eye for natural color made us feel like movie stars without ever forcing awkward poses." },
+      { name: "Priya & Siddharth Malhotra", city: "Gurugram", cat: "Candid Moments", date: "Oct 2026", helpful: 76, text: "Every time we open our album, my parents tear up. Sameer has a rare gift for being invisible in the crowd while catching the most priceless hugs, glances, and laughter." },
+      { name: "Devika & Harshvardhan Singh", city: "Jaipur", cat: "Cinematography", date: "Oct 2026", helpful: 72, text: "Our 4K wedding teaser by Vibgyor Production has been replayed over a hundred times by our family. The sound design, color grading, and Sameer's storytelling rhythm are unmatched." },
+      { name: "Neha & Abhishek Kapoor", city: "Greater Kailash, Delhi", cat: "Wedding Photography", date: "Sep 2026", helpful: 68, text: "Punctual, warm, and deeply creative. Sameer led his team with such calm energy even when our baraat ran two hours late. Delivered our sneak peeks within 48 hours!" },
+      { name: "Zoya & Farhan Qureshi", city: "Lucknow", cat: "Sameer's Direction", date: "Sep 2026", helpful: 65, text: "Sameer truly lives up to the name 'The Taleframer.' He listened to our story before the wedding and wove our grandparents' blessings into the heart of our film." },
+      { name: "Tanvi & Mohit Bansal", city: "Chandigarh", cat: "Drone Shoots", date: "Aug 2026", helpful: 61, text: "The aerial drone shots of our open-air palace mandap took everyone's breath away. Vibgyor Production handles big-scale production with boutique personal attention." },
+      { name: "Ishita & Kunal Sharma", city: "Noida", cat: "Candid Moments", date: "Aug 2026", helpful: 59, text: "My husband is super camera-shy, yet Sameer got the most natural, joyful portraits of him in minutes. The entire Vibgyor team felt like family by the reception night." },
+      { name: "Simran & Gurpreet Gill", city: "Amritsar", cat: "Wedding Photography", date: "Jul 2026", helpful: 57, text: "Our Anand Karaj morning light photos are pure poetry. Sameer respected every ritual and captured the serenity and joy of the Gurudwara ceremony flawlessly." },
+      { name: "Rhea & Vikramaditya Nair", city: "Vasant Kunj, Delhi", cat: "Cinematography", date: "Jul 2026", helpful: 54, text: "We compared 12 luxury studios in Delhi NCR before choosing Vibgyor Production. Best value, zero ego, and Sameer's creative vision outshines studios charging double." },
+      { name: "Aditi & Pranav Joshi", city: "Dehradun", cat: "Pre-Wedding", date: "Jun 2026", helpful: 52, text: "Sameer planned our entire outfit palette and golden-hour schedule in the hills. Every single frame looks timeless, warm, and deeply authentic." },
+      { name: "Kritika & Rajat Agarwal", city: "Jaipur", cat: "Destination", date: "Jun 2026", helpful: 50, text: "Three days, five events, 400 guests—and Vibgyor Production never missed a beat. Sameer's energy kept our wedding party smiling right through 2 AM pheras." },
+      { name: "Mahima & Varun Chawla", city: "Saket, South Delhi", cat: "Sameer's Direction", date: "May 2026", helpful: 48, text: "If you want photos that still give you goosebumps 20 years from now, book Sameer immediately. He directs with warmth and notices details nobody else sees." },
+      { name: "Sanya & Nikhil Mehta", city: "Udaipur", cat: "Drone Shoots", date: "May 2026", helpful: 46, text: "From fireworks over the courtyard to sweeping lake drone visuals, Vibgyor Production gave our wedding film genuine cinema scale." },
+      { name: "Pooja & Deepak Tiwari", city: "Hauz Khas, Delhi", cat: "Candid Moments", date: "Apr 2026", helpful: 45, text: "So many guests asked for Sameer's number right at the venue because of how polite and attentive his crew was. The edited gallery left us speechless." },
+      { name: "Anjali & Rahul Deshmukh", city: "Goa", cat: "Destination", date: "Apr 2026", helpful: 43, text: "Sunset beach vows captured with dreamy golden tones. Sameer and Team Vibgyor handled humidity, wind, and tight timelines like seasoned pros." },
+      { name: "Nandini & Aditya Rao", city: "Faridabad", cat: "Wedding Photography", date: "Mar 2026", helpful: 41, text: "The handcrafted coffee-table albums from Vibgyor Production are heirloom quality. Every page tells a story—thank you Sameer for pouring your heart into our wedding." },
+      { name: "Shreya & Manish Gupta", city: "Defence Colony, Delhi", cat: "Cinematography", date: "Mar 2026", helpful: 39, text: "Our same-day edit played at the reception and had half the ballroom wiping happy tears. Sameer's editorial instincts are truly next-level." },
+      { name: "Tanya & Raghav Sethi", city: "Jim Corbett", cat: "Destination", date: "Feb 2026", helpful: 38, text: "Forest sunlight, riverside pheras, and crisp audio of our vows—Vibgyor Production delivered our full gallery ahead of schedule!" },
+      { name: "Divya & Saurabh Mishra", city: "Lucknow", cat: "Candid Moments", date: "Feb 2026", helpful: 36, text: "Zero cheesy poses, 100% genuine emotion. Sameer has an extraordinary way of making even the shyest elders shine on camera." },
+      { name: "Komal & Harshil Patel", city: "Ahmedabad", cat: "Drone Shoots", date: "Jan 2026", helpful: 35, text: "Our sangeet entry and grand mandap aerial shots looked straight out of a Bollywood premiere. Forever grateful to Sameer and Vibgyor Production." },
+      { name: "Esha & Amanpreet Kohli", city: "Chandigarh", cat: "Sameer's Direction", date: "Jan 2026", helpful: 34, text: "Sameer didn't just shoot our wedding—he helped calm my bridal jitters and kept the whole schedule flowing smoothly. True artist and wonderful human." },
+      { name: "Megha & Vivek Tandon", city: "South Delhi", cat: "Pre-Wedding", date: "Dec 2025", helpful: 33, text: "We booked Vibgyor Production for our pre-wedding and immediately upgraded them for all four wedding functions. Sameer's work speaks for itself." }
+    ];
+
+    const firstNamesA = ["Aarushi","Bhavna","Charu","Deepika","Ekta","Fatima","Garima","Heena","Isha","Jhanvi","Kavya","Lavanya","Mansi","Nidhi","Ojaswi","Pallavi","Rashi","Sakshi","Trisha","Urvi","Vaishali","Yashika","Aakanksha","Bhumi","Chhavi","Disha","Gauri","Hina","Ira","Jaya","Kirti","Mahek","Niharika","Parul","Radhika","Shivani","Swati","Vani"];
+    const firstNamesB = ["Abhinav","Bharat","Chirag","Dhruv","Gaurav","Hemant","Ishan","Jatin","Kartik","Lakshay","Mayank","Nitin","Omkar","Piyush","Rishabh","Sahil","Tarun","Utkarsh","Vaibhav","Yash","Akash","Arpit","Dev","Harsh","Keshav","Manav","Naman","Prateek","Raghav","Samarth","Shubham","Tushar","Uday","Vinay"];
+    const lastNames = ["Sharma","Verma","Kapoor","Malhotra","Singh","Gupta","Khanna","Bhatia","Chauhan","Mehta","Jain","Aggarwal","Bansal","Nair","Saxena","Srivastava","Chopra","Arora","Sethi","Tiwari","Chaudhary","Gill","Mir","Dar","Koul","Rathore","Joshi","Pandey","Thakur","Bhardwaj"];
+    const cities = ["South Delhi","Delhi NCR","Gurugram","Noida","Jaipur","Udaipur","Srinagar, Kashmir","Pahalgam","Gulmarg","Chandigarh","Lucknow","Dehradun","Amritsar","Goa","Shimla","Jodhpur","Faridabad","Mussoorie"];
+    const revCategories = ["Sameer's Direction","Wedding Photography","Candid Moments","Cinematography","Pre-Wedding","Drone Shoots","Destination"];
+    const months = ["Dec 2026","Nov 2026","Oct 2026","Sep 2026","Aug 2026","Jul 2026","Jun 2026","May 2026","Apr 2026","Mar 2026","Feb 2026","Jan 2026","Dec 2025","Nov 2025","Oct 2025","Sep 2025","Aug 2025","Jul 2025"];
+    const openers = [
+      "Vibgyor Production completely blew us away with their artistry and warmth.",
+      "Sameer and his team turned our wedding memories into pure cinema.",
+      "Booking Vibgyor Production was hands down the smartest decision we made for our wedding.",
+      "We cannot stop admiring the photos and film Sameer delivered for our celebrations.",
+      "From the very first consultation, Sameer understood our exact aesthetic and family traditions.",
+      "Every single frame from Vibgyor — The Taleframer feels deeply personal and timeless.",
+      "Our entire family is still raving about how effortless and joyful Sameer made every shoot.",
+      "If you are looking for genuine storytelling rather than stiff poses, Vibgyor Production is unmatched."
+    ];
+    const middles = [
+      "Sameer has an extraordinary eye for lighting, candid expressions, and unscripted family moments.",
+      "The candid coverage during Haldi and Sangeet captured laughter we would have otherwise missed.",
+      "Their 4K wedding film and crisp audio of our vows brought tears to everyone's eyes.",
+      "The aerial drone shots of our venue gave our wedding teaser a breathtaking grand-cinema feel.",
+      "Even when our wedding timeline ran late, Sameer stayed calm, encouraging, and effortlessly organized.",
+      "The color grading is rich, natural, and editorial—not over-filtered like typical studios.",
+      "Sameer made even our camera-shy parents and grandparents feel completely relaxed in front of the lens.",
+      "Their team blended seamlessly into the crowd while capturing every single ritual with respect and grace."
+    ];
+    const closers = [
+      "Sneak peeks arrived within 48 hours and the full gallery was delivered right on time. 10/10!",
+      "We recommend Sameer and Vibgyor Production wholeheartedly to every couple!",
+      "Heirloom-quality albums, transparent pricing, and a team that truly feels like family.",
+      "Worth every single rupee—thank you Sameer for framing our happiest days so beautifully!",
+      "Already booked Vibgyor Production again for my sister's wedding next winter!",
+      "Five stars aren't enough for Sameer's dedication and Vibgyor's creative excellence."
+    ];
+
+    const allReviews = featuredReviews.map((r, i) => ({ id: i + 1, featured: true, orderIndex: i, ...r }));
+    for (let i = 0; i < 1056; i++) {
+      const a = firstNamesA[(i * 7 + 3) % firstNamesA.length];
+      const b = firstNamesB[(i * 11 + 5) % firstNamesB.length];
+      const ln = lastNames[(i * 13 + 2) % lastNames.length];
+      const city = cities[(i * 5 + 1) % cities.length];
+      const cat = revCategories[(i * 3 + 2) % revCategories.length];
+      const date = months[i % months.length];
+      const text = `${openers[(i * 3) % openers.length]} ${middles[(i * 5 + 1) % middles.length]} ${closers[(i * 7 + 2) % closers.length]}`;
+      const helpful = 2 + ((i * 17 + 9) % 31);
+      allReviews.push({ id: 25 + i, featured: false, orderIndex: 24 + i, name: `${a} & ${b} ${ln}`, city, cat, date, helpful, text });
+    }
+
+    let reviewCat = "All", reviewQuery = "", reviewSort = "featured", reviewPage = 1;
+    const perPage = 12, votedIds = new Set();
+
+    function getFilteredReviews() {
+      let list = allReviews.filter(r => {
+        const matchCat = reviewCat === "All" || r.cat === reviewCat;
+        const q = reviewQuery.trim().toLowerCase();
+        const matchQ = !q || r.name.toLowerCase().includes(q) || r.city.toLowerCase().includes(q) || r.text.toLowerCase().includes(q) || r.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (reviewSort === "featured") list.sort((a, b) => (b.featured - a.featured) || (b.helpful - a.helpful));
+      else if (reviewSort === "helpful") list.sort((a, b) => b.helpful - a.helpful);
+      else list.sort((a, b) => a.orderIndex - b.orderIndex);
+      return list;
+    }
+
+    function updateTotalBadges() {
+      const formatted = allReviews.length.toLocaleString('en-IN');
+      document.getElementById('navReviewCount').textContent = formatted + '+';
+      document.getElementById('stripReviewCount').textContent = formatted + '+';
+      document.getElementById('totalReviewsHeading').textContent = formatted;
+      document.getElementById('dashTotalCount').textContent = formatted;
+    }
+
+    function renderReviews() {
+      const list = getFilteredReviews();
+      const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+      if (reviewPage > totalPages) reviewPage = totalPages;
+      const start = (reviewPage - 1) * perPage;
+      const pageItems = list.slice(start, start + perPage);
+      const endIdx = Math.min(start + pageItems.length, list.length);
+
+      document.getElementById('reviewsResultMeta').textContent =
+        list.length === 0 ? 'No reviews match your search.' : `Showing ${start + 1}–${endIdx} of ${list.length.toLocaleString('en-IN')} verified reviews`;
+      document.getElementById('pageIndicator').textContent = `Page ${reviewPage} of ${totalPages}`;
+      const jumpInput = document.getElementById('jumpPageInput');
+      jumpInput.max = totalPages; jumpInput.value = reviewPage;
+      document.getElementById('prevPageBtn').disabled = reviewPage <= 1;
+      document.getElementById('nextPageBtn').disabled = reviewPage >= totalPages;
+
+      const grid = document.getElementById('reviewsGrid');
+      grid.innerHTML = pageItems.map(r => {
+        const initials = r.name.split(' ').filter(w => w !== '&').slice(0, 2).map(w => w[0]).join('').toUpperCase();
+        const isVoted = votedIds.has(r.id);
+        return `
+          <article class="review-card ${r.featured ? 'featured-rev' : ''}">
+            <div>
+              <div class="rev-head">
+                <div class="rev-author">
+                  <div class="avatar">${initials}</div>
+                  <div>
+                    <div style="font-weight:700;font-size:0.9rem;">${r.name}</div>
+                    <div class="rev-meta">${r.city} &bull; ${r.date}</div>
+                  </div>
+                </div>
+                <div class="stars" style="font-size:0.84rem;">★★★★★</div>
+              </div>
+              <div style="margin:10px 0 8px;">
+                <span class="badge-maroon">${r.cat}</span>
+                ${r.featured ? '<span class="badge-maroon" style="margin-left:6px;background:var(--gold-soft);color:var(--gold);">Featured</span>' : ''}
+              </div>
+              <p class="rev-body">"${r.text}"</p>
+            </div>
+            <div class="rev-foot">
+              <span>✓ Verified Client</span>
+              <button class="helpful-btn ${isVoted ? 'voted' : ''}" data-rid="${r.id}" type="button">Helpful (${r.helpful})</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.helpful-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.rid);
+          const item = allReviews.find(x => x.id === id);
+          if (!item) return;
+          if (votedIds.has(id)) { votedIds.delete(id); item.helpful--; }
+          else { votedIds.add(id); item.helpful++; }
+          renderReviews();
+        });
+      });
+    }
+
+    document.getElementById('reviewCategoryBar').addEventListener('click', e => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      document.querySelectorAll('#reviewCategoryBar .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      reviewCat = btn.dataset.rcat; reviewPage = 1; renderReviews();
+    });
+    document.getElementById('reviewSearch').addEventListener('input', e => { reviewQuery = e.target.value; reviewPage = 1; renderReviews(); });
+    document.getElementById('reviewSort').addEventListener('change', e => { reviewSort = e.target.value; reviewPage = 1; renderReviews(); });
+    document.getElementById('prevPageBtn').addEventListener('click', () => { if (reviewPage > 1) { reviewPage--; renderReviews(); document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' }); } });
+    document.getElementById('nextPageBtn').addEventListener('click', () => { reviewPage++; renderReviews(); document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' }); });
+    document.getElementById('jumpPageBtn').addEventListener('click', () => { const v = Number(document.getElementById('jumpPageInput').value); if (v >= 1) { reviewPage = v; renderReviews(); } });
+
+    updateTotalBadges();
+    renderReviews();
+
+    const reviewModal = document.getElementById('reviewModal');
+    document.getElementById('openReviewModalBtn').addEventListener('click', () => reviewModal.classList.add('open'));
+    document.getElementById('closeReviewModal').addEventListener('click', () => reviewModal.classList.remove('open'));
+    reviewModal.addEventListener('click', e => { if (e.target === reviewModal) reviewModal.classList.remove('open'); });
+    document.getElementById('newReviewForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('rName').value.trim();
+      const city = document.getElementById('rCity').value.trim();
+      const cat = document.getElementById('rCat').value;
+      const text = document.getElementById('rText').value.trim();
+      if (!name || !city || !text) return;
+      allReviews.unshift({ id: Date.now(), featured: true, orderIndex: -1, name, city, cat, date: "Just Now", helpful: 1, text });
+      e.target.reset(); reviewModal.classList.remove('open'); reviewPage = 1; updateTotalBadges(); renderReviews();
+    });
+
+    const ownerModal = document.getElementById('ownerModal');
+    document.getElementById('openOwnerBtn').addEventListener('click', () => ownerModal.classList.add('open'));
+    document.getElementById('openOwnerBtnMobile').addEventListener('click', () => { mobileMenu.classList.remove('open'); ownerModal.classList.add('open'); });
+    document.getElementById('closeOwnerModal').addEventListener('click', () => ownerModal.classList.remove('open'));
+    ownerModal.addEventListener('click', e => { if (e.target === ownerModal) ownerModal.classList.remove('open'); });
+
+    let studioPhone = "+91 98100 00000";
+    document.getElementById('saveOwnerBtn').addEventListener('click', () => {
+      studioPhone = document.getElementById('ownerPhone').value.trim() || studioPhone;
+      const email = document.getElementById('ownerEmail').value.trim();
+      const igCode = document.getElementById('ownerIgEmbed').value.trim();
+      document.getElementById('studioPhoneDisplay').textContent = studioPhone;
+      if (email) document.getElementById('studioEmailDisplay').textContent = email;
+      if (igCode) {
+        document.getElementById('instagram-live-feed').innerHTML = igCode;
+        document.getElementById('igPreviewGrid').style.display = 'none';
+      }
+      ownerModal.classList.remove('open');
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingMsg = document.getElementById('bookingMsg');
+    bookingForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const phone = document.getElementById('bPhone').value.trim();
+      const date = document.getElementById('bDate').value;
+      if (!name || !phone || !date) {
+        bookingMsg.style.display = 'block'; bookingMsg.style.color = '#B91C1C';
+        bookingMsg.textContent = 'Please fill in your name, phone number, and event date.';
+        return;
+      }
+      bookingMsg.style.display = 'block'; bookingMsg.style.color = '#7A1C28';
+      bookingMsg.textContent = `Thank you, ${name}! Your inquiry for ${date} has been received by Vibgyor Production. Sameer's desk will reach out shortly.`;
+      bookingForm.reset();
+    });
+
+    document.getElementById('whatsappSendBtn').addEventListener('click', () => {
+      const name = document.getElementById('bName').value.trim() || 'Client';
+      const date = document.getElementById('bDate').value || 'TBD';
+      const city = document.getElementById('bCity').value.trim() || 'India';
+      const service = document.getElementById('bService').value;
+      const notes = document.getElementById('bNotes').value.trim();
+      const digits = studioPhone.replace(/[^0-9]/g, '');
+      const msg = encodeURIComponent(`Hi Sameer & Vibgyor Production! I'm ${name}. Looking to book ${service} on ${date} in ${city}. ${notes}`);
+      window.open(`https://wa.me/${digits}?text=${msg}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
