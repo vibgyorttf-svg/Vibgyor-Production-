@@ -414,8 +414,7 @@
       </nav>
 
       <div class="nav-cta">
-        <button class="btn btn-outline hide-sm" id="openOwnerBtn" type="button">Owner Studio</button>
-        <a href="#booking" class="btn btn-primary">Book Sameer</a>
+        <a href="#booking" class="btn btn-primary">Book Your Dates</a>
         <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Menu">☰</button>
       </div>
     </div>
@@ -428,7 +427,6 @@
       <a href="#packages">Packages &amp; Pricing</a>
       <a href="#reviews">1,080+ Client Reviews</a>
       <a href="#booking">Book Your Dates</a>
-      <button class="btn btn-outline" id="openOwnerBtnMobile" type="button">Owner Studio</button>
     </div>
   </header>
 
@@ -891,7 +889,7 @@
             <div class="dash-card" style="padding:16px 18px;">
               <div class="kicker" style="margin-bottom:4px;">Direct Studio Desk</div>
               <div style="font-weight:700;" id="studioEmailDisplay">hello@vibgyorproduction.com</div>
-              <div style="font-size:0.83rem;color:var(--muted);">WhatsApp &amp; Bookings: <strong id="studioPhoneDisplay" style="color:var(--ink);">+91 98100 00000</strong></div>
+              <div style="font-size:0.83rem;color:var(--muted);">WhatsApp &amp; Bookings: <a href="tel:+919818283408"><strong id="studioPhoneDisplay" style="color:var(--ink);">+91 98182 83408</strong></a></div>
             </div>
           </div>
         </div>
@@ -971,7 +969,7 @@
           <h4>Connect</h4>
           <ul>
             <li><a href="https://www.instagram.com/vibgyor_thetaleframer/" target="_blank" rel="noopener">Instagram @vibgyor_thetaleframer</a></li>
-            <li><a href="#booking">Book Sameer</a></li>
+            <li><a href="#booking">Book Your Dates</a></li>
             <li><a href="#reviews">Write a Review</a></li>
           </ul>
         </div>
@@ -1038,30 +1036,6 @@
         </div>
         <button class="btn btn-primary" type="submit">Publish 5★ Review</button>
       </form>
-    </div>
-  </div>
-
-  <!-- Owner Studio Modal -->
-  <div class="modal-backdrop" id="ownerModal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 class="serif" style="font-size:1.6rem;">Owner Studio Settings</h3>
-        <button class="btn btn-outline" id="closeOwnerModal" type="button" style="padding:6px 12px;">✕</button>
-      </div>
-      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Update your live WhatsApp number, studio email, or paste a Behold/Elfsight Instagram widget snippet for <strong>@vibgyor_thetaleframer</strong>.</p>
-      <div class="field">
-        <label for="ownerPhone">WhatsApp Number</label>
-        <input id="ownerPhone" value="+91 98100 00000" />
-      </div>
-      <div class="field">
-        <label for="ownerEmail">Studio Email</label>
-        <input id="ownerEmail" value="hello@vibgyorproduction.com" />
-      </div>
-      <div class="field">
-        <label for="ownerIgEmbed">Instagram Live Widget Embed Code (Optional)</label>
-        <textarea id="ownerIgEmbed" rows="3" placeholder="Paste Behold or Elfsight embed code here..."></textarea>
-      </div>
-      <button class="btn btn-primary" id="saveOwnerBtn" type="button">Apply Changes</button>
     </div>
   </div>
 
@@ -1387,25 +1361,7 @@
       e.target.reset(); reviewModal.classList.remove('open'); reviewPage = 1; updateTotalBadges(); renderReviews();
     });
 
-    const ownerModal = document.getElementById('ownerModal');
-    document.getElementById('openOwnerBtn').addEventListener('click', () => ownerModal.classList.add('open'));
-    document.getElementById('openOwnerBtnMobile').addEventListener('click', () => { mobileMenu.classList.remove('open'); ownerModal.classList.add('open'); });
-    document.getElementById('closeOwnerModal').addEventListener('click', () => ownerModal.classList.remove('open'));
-    ownerModal.addEventListener('click', e => { if (e.target === ownerModal) ownerModal.classList.remove('open'); });
-
-    let studioPhone = "+91 98100 00000";
-    document.getElementById('saveOwnerBtn').addEventListener('click', () => {
-      studioPhone = document.getElementById('ownerPhone').value.trim() || studioPhone;
-      const email = document.getElementById('ownerEmail').value.trim();
-      const igCode = document.getElementById('ownerIgEmbed').value.trim();
-      document.getElementById('studioPhoneDisplay').textContent = studioPhone;
-      if (email) document.getElementById('studioEmailDisplay').textContent = email;
-      if (igCode) {
-        document.getElementById('instagram-live-feed').innerHTML = igCode;
-        document.getElementById('igPreviewGrid').style.display = 'none';
-      }
-      ownerModal.classList.remove('open');
-    });
+    const studioPhone = "+91 98182 83408";
 
     const bookingForm = document.getElementById('bookingForm');
     const bookingMsg = document.getElementById('bookingMsg');
